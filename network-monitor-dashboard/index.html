@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Monitoring Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Network Monitoring Dashboard</h1>
+            <p class="subtitle">Real-time network status and metrics</p>
+        </header>
+
+        <!-- Status Overview -->
+        <section class="status-overview">
+            <div class="status-card">
+                <h3>Network Status</h3>
+                <div id="network-status" class="status-indicator online">Online</div>
+            </div>
+            <div class="status-card">
+                <h3>Uptime</h3>
+                <div id="uptime" class="metric-value">99.9%</div>
+            </div>
+            <div class="status-card">
+                <h3>Last Updated</h3>
+                <div id="last-updated" class="metric-value">--:--:--</div>
+            </div>
+        </section>
+
+        <!-- Metrics Grid -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <h3>Latency</h3>
+                <div class="metric-value" id="latency">-- ms</div>
+                <div class="metric-label">Average response time</div>
+            </div>
+            <div class="metric-card">
+                <h3>Bandwidth</h3>
+                <div class="metric-value" id="bandwidth">-- Mbps</div>
+                <div class="metric-label">Current usage</div>
+            </div>
+            <div class="metric-card">
+                <h3>Packets Lost</h3>
+                <div class="metric-value" id="packet-loss">--%</div>
+                <div class="metric-label">Packet loss rate</div>
+            </div>
+            <div class="metric-card">
+                <h3>Active Connections</h3>
+                <div class="metric-value" id="connections">--</div>
+                <div class="metric-label">Current connections</div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="chart-card">
+                <h3>Network Traffic (Last Hour)</h3>
+                <canvas id="traffic-chart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Latency History</h3>
+                <canvas id="latency-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- Server List -->
+        <section class="server-list">
+            <h2>Server Status</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Server Name</th>
+                        <th>Status</th>
+                        <th>Response Time</th>
+                        <th>Last Check</th>
+                    </tr>
+                </thead>
+                <tbody id="server-table-body">
+                    <!-- Server data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2024 Network Monitor Dashboard | Refresh rate: 5 seconds</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
